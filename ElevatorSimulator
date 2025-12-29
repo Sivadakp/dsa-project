@@ -1,0 +1,50 @@
+import java.util.LinkedList; import java.util.Queue; import java.util.Scanner; 
+ 
+public class ElevatorSimulator { 
+ 
+    public static void main(String[] args) { 
+ 
+        Scanner sc = new Scanner(System.in); 
+        Queue<Integer> requests = new LinkedList<>(); 
+ 
+        int currentFloor = 0;         int choice; 
+ 
+        System.out.println("=== Simple Elevator Simulator ==="); 
+         do { 
+            System.out.println("\nCurrent Floor: " + currentFloor);             System.out.println("1. Add Floor Request"); 
+            System.out.println("2. Process Requests"); 
+            System.out.println("3. Exit"); 
+            System.out.print("Enter your choice: "); 
+ 
+            choice = sc.nextInt(); 
+ 
+            switch (choice) {                 case 1: 
+                    System.out.print("Enter floor number: ");                     int floor = sc.nextInt();                     requests.add(floor); 
+                    System.out.println("Request added for floor " + floor); 
+                    break; 
+                 case 2: 
+                    while (!requests.isEmpty()) {                         int targetFloor = requests.poll(); 
+                        System.out.println("\nMoving to floor " + targetFloor);                         while (currentFloor < targetFloor) {                             currentFloor++; 
+                            System.out.println("Elevator at floor " + currentFloor); 
+                        } 
+ 
+                        while (currentFloor > targetFloor) {                             currentFloor--; 
+                            System.out.println("Elevator at floor " + currentFloor); 
+                        } 
+ 
+                        System.out.println("Arrived at floor " + currentFloor); 
+                    }                     break; 
+                 case 3: 
+                    System.out.println("Exiting Elevator Simulator..."); 
+                    break; 
+                 default: 
+                    System.out.println("Invalid choice!"); 
+            } 
+ 
+        } while (choice != 3); 
+ 
+        sc.close(); 
+    } 
+} 
+ 
+ 
